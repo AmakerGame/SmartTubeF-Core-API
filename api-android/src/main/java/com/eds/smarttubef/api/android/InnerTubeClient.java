@@ -469,6 +469,23 @@ public class InnerTubeClient {
         return post("comment/create_comment_reply", body);
     }
 
+    /** Sends a message to a live chat. params comes from the chat input box (get_live_chat). */
+    public JSONObject sendLiveChatMessage(String params, String text, String clientMessageId)
+            throws IOException, JSONException {
+        JSONObject richMessage = new JSONObject();
+        JSONArray textSegments = new JSONArray();
+        JSONObject segment = new JSONObject();
+        segment.put("text", text == null ? "" : text);
+        textSegments.put(segment);
+        richMessage.put("textSegments", textSegments);
+
+        JSONObject body = baseBody();
+        body.put("params", params);
+        body.put("clientMessageId", clientMessageId == null ? "" : clientMessageId);
+        body.put("richMessage", richMessage);
+        return post("live_chat/send_message", body);
+    }
+
     private static String findContinuationToken(Object node) {
         if (node instanceof JSONObject) {
             JSONObject object = (JSONObject) node;
