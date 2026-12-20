@@ -1,0 +1,83 @@
+{
+  "th": {
+    "card_animated_previews": "ตัวอย่างภาพเคลื่อนไหว",
+    "card_multiline_title": "ชื่อหลายบรรทัด",
+    "player_seek_preview_single": "เฟรมเดียว",
+    "player_seek_preview_carousel": "ภาพสไลด์",
+    "card_title_lines_num": "จำนวนบรรทัดชื่อการ์ด",
+    "card_auto_scrolled_title": "เลื่อนชื่อที่ถูกตัดอัตโนมัติ",
+    "msg_applying": "กำลังใช้ %s…",
+    "content_block_confirm_skip": "ยืนยันเมื่อข้าม",
+    "content_block_categories": "ส่วนที่ข้าม",
+    "content_block_sponsor": "สปอนเซอร์",
+    "content_block_intro": "ช่วงพัก/แอนิเมชันแนะนำ",
+    "content_block_outro": "การ์ดท้าย/เครดิต",
+    "content_block_interaction": "เตือนการมีส่วนร่วม (สมัครสมาชิก)",
+    "content_block_self_promo": "โปรโมตตัวเองที่ไม่ได้รับค่าจ้าง",
+    "content_block_music_off_topic": "ส่วนที่ไม่ใช่เพลงของคลิป",
+    "cancel_segment_skip": "ยกเลิกการข้ามส่วน",
+    "msg_skipping_segment": "ข้ามส่วน \"%s\"…",
+    "content_block_notification_type": "ประเภทการแจ้งเตือน",
+    "content_block_notify_none": "ไม่แจ้งเตือน",
+    "content_block_notify_toast": "ข้อความแจ้งเตือนชั่วคราว",
+    "content_block_notify_dialog": "กล่องยืนยัน",
+    "return_to_launcher": "กลับไปที่หน้าหลักเมื่อออกจากช่อง/การค้นหาของ ATV",
+    "intent_force_close": "บังคับออกหากเปิดวิดีโอจากแหล่งภายนอก",
+    "btn_confirm": "ยืนยัน",
+    "remote_session_closed": "เซสชันรีโมตถูกปิดแล้ว",
+    "msg_mode_switch_error": "ไม่สามารถเปลี่ยนโหมดการแสดงผลเป็น \"%s\"",
+    "msg_player_error": "เกิดข้อผิดพลาดของเครื่องเล่น %s กำลังเริ่มเล่นใหม่…",
+    "msg_player_error_source": "ไม่สามารถดาวน์โหลดวิดีโอได้",
+    "msg_player_error_unexpected": "ข้อผิดพลาดตัวถอดรหัสวิดีโอที่ไม่รู้จัก",
+    "uploads_old_look": "กลับไปใช้หน้าตาเดิมของส่วนอัปโหลด",
+    "channels_auto_load": "โหลดเนื้อหาส่วนช่องอัตโนมัติ",
+    "share_embed_link": "แชร์ลิงก์ฝัง",
+    "card_text_scroll_factor": "ความเร็วการเลื่อนข้อความการ์ด",
+    "preferred_update_source": "เลือกแหล่งอัปเดต",
+    "hide_shorts": "ซ่อน Shorts จากการสมัครสมาชิก",
+    "key_remapping": "การกำหนดปุ่มใหม่",
+    "proxy_enabled": "เปิดพร็อกซีแล้ว",
+    "proxy_disabled": "ปิดพร็อกซีแล้ว",
+    "skip_each_segment_once": "ไม่ข้ามส่วนซ้ำอีก",
+    "disable_ok_long_press": "ปิดการกดปุ่ม OK ค้าง",
+    "sponsor_color_markers": "จุดสีบนแถบความคืบหน้า",
+    "refresh_section": "รีเฟรชส่วน",
+    "background_service_started": "เริ่มบริการพื้นหลังแล้ว",
+    "video_preset_adaptive": "ปรับอัตโนมัติ",
+    "content_block_preview_recap": "ตัวอย่างหรือสรุปวิดีโอ",
+    "focus_on_search_results": "โฟกัสผลการค้นหาอัตโนมัติ",
+    "context_menu": "เมนูบริบท",
+    "content_block_no_skipping_mode": "โหมดไม่ข้าม",
+    "content_block_action_type": "เลือกการกระทำ",
+    "content_block_action_none": "ไม่ทำอะไร",
+    "content_block_action_only_skip": "ข้ามเท่านั้น",
+    "content_block_action_toast": "ข้ามพร้อมแจ้งเตือน",
+    "content_block_action_dialog": "แสดงกล่องยืนยัน",
+    "content_block_filler": "นอกเรื่อง (เนื้อหาแทรก)",
+    "hide_upcoming": "ซ่อนรายการที่กำลังจะมาถึงจากการสมัครสมาชิก",
+    "disable_screensaver": "ปิดโปรแกรมรักษาหน้าจอ"
+  },
+  "de": {
+    "fix_empty_subs_and_channels": "Leere Abonnements und Kanäle reparieren"
+  },
+  "nl": {
+    "proxy_type": "Proxytype",
+    "openvpn_settings_title": "OpenVPN-instellingen"
+  },
+  "pt-rBR": {
+    "player_toggle_speed": "Alternar velocidade (ligar/desligar)",
+    "play_from_start": "Reproduzir desde o início"
+  },
+  "bg": {
+    "content_block_outro": "Крайни карти/титри"
+  },
+  "hu": {
+    "content_block_outro": "Zárókártyák/kreditek"
+  },
+  "sl": {
+    "content_block_outro": "Zaključne kartice/zasluge"
+  },
+  "lv": {
+    "frame_rate_correction": "Labot fps:\\n%s"
+  }
+}
