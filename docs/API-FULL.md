@@ -1,29 +1,29 @@
-# Повний API YouTube Android 21.49.128
+# Full YouTube API for Android 21.49.128
 
-Дослідження приватного API InnerTube за офіційним APK.
-Дата: 14.12.2026. APK: `original/youtube-21-49-128.apk` (218 МБ, 8 dex).
+Study of the private InnerTube API from the official APK.
+Date: 2026-12-14. APK: `original/youtube-21-49-128.apk` (218 MB, 8 dex).
 
-Джерела даних:
+Data sources:
 
-1. Таблиця рядків усіх `classes*.dex` (296 254 рядки) — див. `tools/dump_dex_strings.py`.
-2. `resources.arsc` — 204 287 рядків ресурсів (`aapt2 dump strings`).
-3. Живі запити до API — див. `tools/probe_api.py`.
+1. String table of all `classes*.dex` (296,254 lines) — see `tools/dump_dex_strings.py`.
+2. `resources.arsc` — 204,287 resource strings (`aapt2 dump strings`).
+3. Live API requests — see `tools/probe_api.py`.
 
 ---
 
-## 1. Транспорт
+## 1. Transport
 
-| Параметр | Значення |
+| Parameter | Value |
 |---|---|
-| Хости | `https://youtubei.googleapis.com`, `https://www.youtube.com/youtubei/v1` |
+| Hosts | `https://youtubei.googleapis.com`, `https://www.youtube.com/youtubei/v1` |
 | Sandbox | `green-`, `release-`, `test-youtubei.sandbox.googleapis.com` |
-| Завантаження | `https://upload.youtube.com/upload/youtubei` |
-| Ключ застосунку | `AIzaSyA8eiZmM1FaDVjRy-df2KTyQ_vz_yYM39w` |
-| Формат тіла в застосунку | protobuf, `youtube.api.pfiinnertube.YoutubeApiInnertube` |
-| Формат тіла у форку | JSON (той самий endpoint, той самий результат) |
-| Стиснення | `Accept-Encoding: gzip` |
+| Uploads | `https://upload.youtube.com/upload/youtubei` |
+| App key | `AIzaSyA8eiZmM1FaDVjRy-df2KTyQ_vz_yYM39w` |
+| Body format in the app | protobuf, `youtube.api.pfiinnertube.YoutubeApiInnertube` |
+| Body format in the fork | JSON (same endpoint, same result) |
+| Compression | `Accept-Encoding: gzip` |
 
-Заголовки:
+Headers:
 
 ```
 X-Youtube-Client-Name: 3
@@ -34,13 +34,13 @@ User-Agent: com.google.android.youtube/21.49.128 (Linux; U; Android 11; en_US; S
 Content-Type: application/json; charset=UTF-8
 ```
 
-Додатково застосунок уміє `X-Goog-FieldMask` — сервер повертає тільки
-перелічені поля. Живі заміри: `next` з ~1.7 МБ зменшується до ~20–170 КБ
-(залежить від відео), а запит токена коментарів — до ~0.4 КБ.
+The app also supports `X-Goog-FieldMask` — the server returns only the listed
+fields. Live measurements: `next` drops from ~1.7 MB to ~20-170 KB
+(depends on the video), and the comments token request drops to ~0.4 KB.
 
-У dex знайдено 8 ключів `AIza…`: основний, Cast, Kids, Music, upload та інші.
+8 `AIza...` keys were found in dex: the main one, Cast, Kids, Music, upload, and others.
 
-## 2. Контекст клієнта
+## 2. Client context
 
 ```json
 "context": {
@@ -62,43 +62,43 @@ Content-Type: application/json; charset=UTF-8
 }
 ```
 
-Класи контексту в APK: `InnertubeContext$InnerTubeContext`,
+Context classes in the APK: `InnertubeContext$InnerTubeContext`,
 `InnertubeContext$ClientInfo`, `InnertubeContext$ClickTrackingInfo`.
 
-## 3. Методи API
+## 3. API methods
 
-Методи, рядки яких є в dex (у дужках — кількість збігів):
+Methods whose strings exist in dex (number of matches in parentheses):
 
-| Метод | Призначення | Перевірено живим запитом |
+| Method | Purpose | Verified with a live request |
 |---|---|---|
-| `player` | дані відео, формати, атестація | так |
-| `next` | сторінка перегляду: назва, канали, рекомендації | так |
-| `browse` | головна, канал, плейлист, налаштування | так |
-| `search` | пошук | так |
-| `guide` | ліве меню | ні |
-| `get_watch` | початок перегляду (історія) | ні |
-| `get_transcript` | субтитри у вигляді тексту | ні (потрібен `params`) |
-| `updated_metadata` | оновлення метаданих під час перегляду | ні |
-| `navigation/resolve_url` | розбір посилання | ні |
-| `visitor_id` | видача `visitorData` | ні |
-| `log_event` | телеметрія | ні |
-| `att/get` | завдання атестації | ні |
-| `comment/create_comment` | коментар | ні |
-| `live_chat/get_live_chat` | чат трансляції | ні |
-| `playlist/get_add_to_playlist` | додати в плейлист | ні |
-| `share/get_share_panel` | панель «Поділитися» | ні |
-| `subscription/subscribe` | підписка | ні |
-| `reel/reel_watch_sequence` | послідовність Shorts | ні |
-| `reel/reel_item_watch` | один Shorts | ні |
+| `player` | video data, formats, attestation | yes |
+| `next` | watch page: title, channels, recommendations | yes |
+| `browse` | home, channel, playlist, settings | yes |
+| `search` | search | yes |
+| `guide` | left menu | no |
+| `get_watch` | start watching (history) | no |
+| `get_transcript` | subtitles as text | no (needs `params`) |
+| `updated_metadata` | metadata updates while watching | no |
+| `navigation/resolve_url` | parse a link | no |
+| `visitor_id` | issue `visitorData` | no |
+| `log_event` | telemetry | no |
+| `att/get` | attestation task | no |
+| `comment/create_comment` | comment | no |
+| `live_chat/get_live_chat` | live chat | no |
+| `playlist/get_add_to_playlist` | add to playlist | no |
+| `share/get_share_panel` | "Share" panel | no |
+| `subscription/subscribe` | subscribe | no |
+| `reel/reel_watch_sequence` | Shorts sequence | no |
+| `reel/reel_item_watch` | one Short | no |
 
-Перевірені відповіді:
+Verified responses:
 
-- `player` → `responseContext, playabilityStatus, streamingData, playbackTracking, videoDetails, playerConfig, storyboards, trackingParams, attestation, endscreen, playerSettingsMenuData, playerOverlayLayerRenderers, adBreakHeartbeatParams, playerCueRangeSet, frameworkUpdates` (+ `captions`, коли є субтитри);
-- `next` → `responseContext, contents, currentVideoEndpoint, trackingParams, playerOverlays, videoReporting, onResponseReceivedEndpoints, engagementPanels, pageVisualEffects, frameworkUpdates`;
-- `browse` → `responseContext, contents, header, trackingParams, disableScrollyTabs, disableScrollyToolbar, onCacheInvalidated, frameworkUpdates`;
-- `search` → `responseContext, estimatedResults, contents, trackingParams, header, displayBottomSheetSearchFilter`.
+- `player` -> `responseContext, playabilityStatus, streamingData, playbackTracking, videoDetails, playerConfig, storyboards, trackingParams, attestation, endscreen, playerSettingsMenuData, playerOverlayLayerRenderers, adBreakHeartbeatParams, playerCueRangeSet, frameworkUpdates` (+ `captions` when subtitles exist);
+- `next` -> `responseContext, contents, currentVideoEndpoint, trackingParams, playerOverlays, videoReporting, onResponseReceivedEndpoints, engagementPanels, pageVisualEffects, frameworkUpdates`;
+- `browse` -> `responseContext, contents, header, trackingParams, disableScrollyTabs, disableScrollyToolbar, onCacheInvalidated, frameworkUpdates`;
+- `search` -> `responseContext, estimatedResults, contents, trackingParams, header, displayBottomSheetSearchFilter`.
 
-## 4. Відповідь `player`
+## 4. `player` response
 
 `videoDetails`: `videoId, title, lengthSeconds, keywords, channelId, isOwnerViewing,
 shortDescription, isCrawlable, thumbnail, allowRatings, viewCount, author,
@@ -108,20 +108,20 @@ isPrivate, isUnpluggedCorpus, isLiveContent, isTvfilmVideo`.
 
 `playabilityStatus`: `status, playableInEmbed, offlineability, pictureInPicture, miniplayer, contextParams`.
 
-`attestation.playerAttestationRenderer.challenge` — рядок виду
+`attestation.playerAttestationRenderer.challenge` — a string like
 `a=6&a2=1&b=...&c=...&d=3&e=<videoId>&c5a=1&c5b=yt_player_ias&hh=...`.
 
-Нові блоки, яких не було в старих клієнтах:
+New blocks absent in older clients:
 `playerSettingsMenuData`, `playerOverlayLayerRenderers`, `playerCueRangeSet`,
 `adBreakHeartbeatParams`, `frameworkUpdates`.
 
-### Формати
+### Formats
 
-ANDROID 21.49.128 віддає прямі посилання тільки для progressive-форматів
-(зазвичай 360p). Adaptive-формати мають `initRange`, `indexRange`,
-`contentLength`, але **без `url`**. Відео йде через `serverAbrStreamingUrl` (SABR).
+ANDROID 21.49.128 returns direct links only for progressive formats
+(usually 360p). Adaptive formats have `initRange`, `indexRange`,
+`contentLength`, but **no `url`**. Video plays through `serverAbrStreamingUrl` (SABR).
 
-Приклад adaptive-формату (без URL):
+Example adaptive format (no URL):
 
 ```json
 {"itag": 137, "mimeType": "video/mp4; codecs=\"avc1.640028\"", "bitrate": 1420429,
@@ -130,13 +130,13 @@ ANDROID 21.49.128 віддає прямі посилання тільки для
  "qualityOrdinal": "QUALITY_ORDINAL_1080P"}
 ```
 
-## 5. Новий UI-шар: Elements
+## 5. New UI layer: Elements
 
-Головна зміна 21.x: сторінка перегляду більше не збирається з класичних
-renderer-ів (`videoSecondaryInfoRenderer`, `compactVideoRenderer` у dex немає).
-Сервер надсилає готові моделі, а застосунок малює їх рушієм Elements.
+The main change in 21.x: the watch page is no longer built from classic
+renderers (`videoSecondaryInfoRenderer`, `compactVideoRenderer` are absent from dex).
+The server sends ready models, and the app draws them with the Elements engine.
 
-Шлях у відповіді `next`:
+Path in the `next` response:
 
 ```
 contents.singleColumnWatchNextResults.results.results.contents[0]
@@ -144,38 +144,38 @@ contents.singleColumnWatchNextResults.results.results.contents[0]
   .elementRenderer.newElement.type.componentType.model.videoMetadataModel
 ```
 
-Далі модель `videoMetadataViewModel`: `title`, `onTap`, `expandButtonData`,
+Then the model `videoMetadataViewModel`: `title`, `onTap`, `expandButtonData`,
 `videoSubtitle.videoSubtitleViewModel` (`viewCount`, `uploadTimeEntity`,
 `badgesTextData`, `prefixedBadges`), `videoMetadataStyle`.
 
-Інші моделі того ж шару: `videoActionBarModel`, `compactChannelBarModel`,
+Other models of the same layer: `videoActionBarModel`, `compactChannelBarModel`,
 `videoWithContextModel`, `videoMetadataCarouselModel`, `lockupViewModel`.
-У dex — сотні назв `*ViewModel` і `*Model`.
+There are hundreds of `*ViewModel` and `*Model` names in dex.
 
-### Живі оновлення
+### Live updates
 
-`frameworkUpdates` містить:
+`frameworkUpdates` contains:
 
-- `entityBatchUpdate.mutations` — зміни сутностей (у тесті 14 штук);
-- `elementUpdate.updates[].templateUpdate` — шаблон UI:
-  `identifier` виду `error_message.eml-fe|458f4256a3671fd8`,
+- `entityBatchUpdate.mutations` — entity changes (14 in the test);
+- `elementUpdate.updates[].templateUpdate` — UI template:
+  `identifier` like `error_message.eml-fe|458f4256a3671fd8`,
   `serializedTemplateConfig` (base64), `dependencies`, `templateType: TEMPLATE_TYPE_EKO`.
 
-Це означає: частину інтерфейсу задає сервер шаблонами, без оновлення застосунку.
+This means part of the UI is defined by the server via templates, without an app update.
 
-### Експерименти
+### Experiments
 
-Одна відповідь `next` містила **4 175** ключів у `context.*.experiments`
-(`enableModernButtons`, `enableRoundedBadgesForServer`, `enableModernTypeComponentsServer` тощо).
-Прапорці приходять із сервера, а не з APK.
+One `next` response contained **4,175** keys in `context.*.experiments`
+(`enableModernButtons`, `enableRoundedBadgesForServer`, `enableModernTypeComponentsServer`, etc.).
+The flags come from the server, not the APK.
 
-## 6. Значок «зроблено ШІ»
+## 6. "Made with AI" badge
 
-### 6.1. Чип «AI» біля назви відео (ANDROID)
+### 6.1. "AI" chip near the video title (ANDROID)
 
-Знайдено у живій відповіді `next` для відео `ubI47E4roVs`.
+Found in a live `next` response for video `ubI47E4roVs`.
 
-Точний шлях:
+Exact path:
 
 ```
 contents.singleColumnWatchNextResults.results.results.contents[0]
@@ -185,7 +185,7 @@ contents.singleColumnWatchNextResults.results.results.contents[0]
  .prefixedBadges[0].badgeViewModel
 ```
 
-Вміст:
+Contents:
 
 ```json
 {
@@ -198,13 +198,13 @@ contents.singleColumnWatchNextResults.results.results.contents[0]
 }
 ```
 
-Отже, в Android-застосунку це не окремий renderer, а `badgeViewModel` з
-`badgeText: "AI"` і `badgeStyle: "BADGE_METADATA"`. Текст і стиль — дані сервера.
-Форк має читати їх, а не шукати фіксовану назву класу.
+So in the Android app this is not a separate renderer but a `badgeViewModel` with
+`badgeText: "AI"` and `badgeStyle: "BADGE_METADATA"`. Text and style are server data.
+The fork must read them, not look for a fixed class name.
 
-### 6.2. Повний текст «Made with AI»
+### 6.2. Full "Made with AI" text
 
-Повний підпис живе в панелі опису:
+The full label lives in the description panel:
 
 ```
 engagementPanels[].engagementPanelSectionListRenderer.content
@@ -212,7 +212,7 @@ engagementPanels[].engagementPanelSectionListRenderer.content
   .howThisWasMadeSectionViewModel
 ```
 
-Поля:
+Fields:
 
 ```json
 {
@@ -222,21 +222,21 @@ engagementPanels[].engagementPanelSectionListRenderer.content
     "content": "Sounds or visuals were altered or fully generated. Learn more",
     "commandRuns": [{ "startIndex": 51, "length": 10,
       "onTap": { "innertubeCommand": { "urlEndpoint": {
-        "url": "//support.google.com/youtube/answer/15447836?hl=en" }}}}]
+        "url": "//support.google.com/youtube/answer/15447836?hl=en" }}}}]}
   },
   "styleRuns": [{ "startIndex": 51, "length": 10, "fontColor": 4278607828 }]
 }
 ```
 
-Посилання завжди веде на статтю `youtube/answer/15447836`.
-Старіший заголовок — `Altered or synthetic content`.
+The link always points to article `youtube/answer/15447836`.
+An older title was `Altered or synthetic content`.
 
-У відповіді ANDROID ця панель не приходить разом із `next`. Застосунок
-відкриває її окремо: `showEngagementPanelEndpoint.panelIdentifier =
-"video-description-ep-identifier"` (так само робить натиск на назву й «...more»).
-Вміст панелі вище отримано від клієнта `WEB` з тим самим `next`.
+In the ANDROID response this panel does not arrive together with `next`. The app
+opens it separately: `showEngagementPanelEndpoint.panelIdentifier =
+"video-description-ep-identifier"` (same as clicking the title and "...more").
+The panel content above was obtained from the `WEB` client with the same `next`.
 
-Ідентифікатори панелей у dex:
+Panel identifiers in dex:
 
 ```
 video-description-ep-identifier
@@ -250,190 +250,190 @@ engagement-panel-playlist
 engagement-panel-timeline-view-consolidated
 ```
 
-### 6.3. Інші AI-можливості в APK
+### 6.3. Other AI features in the APK
 
-Рядки з dex (доказ, що функція є в застосунку):
+Strings from dex (proof that the feature exists in the app):
 
-- пошук: `SEARCH_PAGE_TYPE_AI_SEARCH`, `SEARCH_PAGE_TYPE_UNPLUGGED_AI_SEARCH`,
+- search: `SEARCH_PAGE_TYPE_AI_SEARCH`, `SEARCH_PAGE_TYPE_UNPLUGGED_AI_SEARCH`,
   `STYLE_AI_MODE_CHIP`, `STYLE_AI_CUSTOMIZED_FEED_CHIP`,
   `CONSENTFLOW_SEARCH_AI_MODE_VSH`, `CONSENTFLOW_SEARCH_AI_MODE_WAA`,
   `AiSearchHeaderController`, `ENGAGEMENT_TYPE_ASK_SEARCH`;
-- згода: `GEN_AI_LEGAL_STATE_IS_ACCEPTED / DECLINED / UNSPECIFIED`;
-- створення: `CREATION_FEATURE_AI_PLAYGROUND`,
+- consent: `GEN_AI_LEGAL_STATE_IS_ACCEPTED / DECLINED / UNSPECIFIED`;
+- creation: `CREATION_FEATURE_AI_PLAYGROUND`,
   `GENERATIVE_VIDEO_EDITING_FEATURE_TYPE_AI_MONTAGE`,
   `..._CHAT_TO_EDIT`, `..._REIMAGINE`, `..._VIBE_EDIT`,
   `..._REFERENCE_TO_VIDEO`, `..._EFFECTS_REFERENCE_TO_VIDEO`,
   `MEDIA_GENERATION_SURFACE_TYPE_AI_MONTAGE_SHORTS`,
   `INTERACTIVE_STICKER_TYPE_GEN_AI`,
   `NOTIFICATION_TYPE_MEDIAGEN_AI_CREATION_READY`;
-- асистент: `AssistantConnector`, `AssistantQueryCommandResolver`,
+- assistant: `AssistantConnector`, `AssistantQueryCommandResolver`,
   `EMBEDDED_ASSISTANT`, `CUSTOM_UI_TYPE_GEMINI_CAMPAIGN`.
 
-Бейджі й підписи AI не мають окремих рядків у `resources.arsc`: їхній текст
-завжди приходить із сервера.
+AI badges and labels have no separate strings in `resources.arsc`: their text
+always comes from the server.
 
-## 7. Бейджі
+## 7. Badges
 
-Класичних `metadataBadgeRenderer` у відповіді вже немає. Замість них:
+Classic `metadataBadgeRenderer` is no longer in the response. Instead:
 
 - `badgeViewModel` (Elements): `badgeText`, `badgeStyle`, `iconName`,
   `modernizeMetadataBadge`, `accessibilityContext.label`;
-- `thumbnailBadgeViewModel` — для мініатюр (тривалість, LIVE);
-- старі `metadataBadgeRenderer` — тільки в сумісних відповідях.
+- `thumbnailBadgeViewModel` — for thumbnails (duration, LIVE);
+- old `metadataBadgeRenderer` — only in compatible responses.
 
-Відомі значення стилю: `BADGE_METADATA` (підпис), інші стилі задає сервер.
-Іконки — за назвою: `yt_outline_info_circle_black_24`, `YTICON_FILL_VERIFIED_BADGE_S12`,
+Known style values: `BADGE_METADATA` (label), other styles are defined by the server.
+Icons are by name: `yt_outline_info_circle_black_24`, `YTICON_FILL_VERIFIED_BADGE_S12`,
 `YTICON_FILL_AUDIO_BADGE_S24`, `OFFICIAL_ARTIST_BADGE`.
 
-Прапорець `enableRoundedBadgesForServer` керує виглядом (заокруглення).
+The flag `enableRoundedBadgesForServer` controls the look (rounded corners).
 
-## 8. SABR, PoToken, атестація
+## 8. SABR, PoToken, attestation
 
-- `streamingData.serverAbrStreamingUrl` — адреса SABR.
-- Конфігурація: `MediaCommonConfigOuterClass$MediaUstreamerRequestConfig`,
+- `streamingData.serverAbrStreamingUrl` — SABR address.
+- Config: `MediaCommonConfigOuterClass$MediaUstreamerRequestConfig`,
   `ServerPlaybackStartConfig`, `ServerReadaheadConfig`,
   `MediaFetchColdConfig`, `MediaFetchHotConfig`, `NextRequestPolicy`,
   `PlaybackStartPolicy`, `ManifestlessWindowedLiveConfig`.
-- Шаблон: `xwrapper;platypusOnlineCache;platypusOfflineCache;bufferManager;videoId;poToken;tokenManager;watchEndpointUstreamerConfig`.
+- Template: `xwrapper;platypusOnlineCache;platypusOfflineCache;bufferManager;videoId;poToken;tokenManager;watchEndpointUstreamerConfig`.
 - PoToken: `com.google.android.gms.potokens.internal.IPoTokensService`,
-  `DroidGuard`, `OnPoTokenMintedCallback` — потрібні Play Services.
-- Атестація: `RealTimeAttestation`, `KeyAttestationManager`,
+  `DroidGuard`, `OnPoTokenMintedCallback` — need Play Services.
+- Attestation: `RealTimeAttestation`, `KeyAttestationManager`,
   `AttestationClient`, `DelayedAttestationChallengeController`, endpoint `att/get`.
-- C2PA (позначки походження відео): `libc2pa_embedder.so`, `libc2pajni_prod.so`,
-  `C2paCertificateManager`, `enableC2paManifestEmbedding`, протоколи `com/google/protos/c2pa/`.
+- C2PA (video origin labels): `libc2pa_embedder.so`, `libc2pajni_prod.so`,
+  `C2paCertificateManager`, `enableC2paManifestEmbedding`, protocols `com/google/protos/c2pa/`.
 
-Без Play Services PoToken і атестацію не отримати. Для форку це означає:
-SABR-потік не гарантований, потрібен резервний клієнт із прямими URL.
+Without Play Services, PoToken and attestation cannot be obtained. For the fork this means:
+the SABR stream is not guaranteed; a fallback client with direct URLs is needed.
 
-## 9. Інші частини API
+## 9. Other API parts
 
 - Shorts: `reel/reel_watch_sequence`, `reel/reel_item_watch`,
   `InnertubeGetReelItemWatchService`, `SabrSeek`, `SabrLiveMetadata`.
-- Реклама: `adBreakHeartbeatParams`, `playerOverlayLayerRenderers`,
+- Ads: `adBreakHeartbeatParams`, `playerOverlayLayerRenderers`,
   `AdBreakRenderer`, `AdSlotRenderer`, `BelowPlayerImmersiveAdLayoutRenderer`.
-- Трансляції: `live_chat/get_live_chat`, `ManifestlessWindowedLiveConfig`,
+- Live streams: `live_chat/get_live_chat`, `ManifestlessWindowedLiveConfig`,
   `LivePlayerConfig`.
-- Субтитри: `get_transcript`, `captions`, `CaptionTrackEntityModel`.
-- Коментарі: `comment/create_comment`, `comment-item-section` (панель коментарів).
-- Акаунт: OAuth-вхід, `account/accounts_list`, `account/account_menu` (рядки є,
-  endpoint у відповіді не перевірено). Для сторонніх клієнтів практичний шлях —
-  TV-клієнт і пристрій-код.
+- Subtitles: `get_transcript`, `captions`, `CaptionTrackEntityModel`.
+- Comments: `comment/create_comment`, `comment-item-section` (comments panel).
+- Account: OAuth sign-in, `account/accounts_list`, `account/account_menu` (strings exist,
+  the endpoint response was not verified). For third-party clients the practical path is
+  the TV client and device code.
 
-## 10. Що це означає для форку
+## 10. What this means for the fork
 
-1. Парсити `next` треба за моделями Elements, а не за старими renderer-ами.
-   Класичні renderer-и лишити як запасний шлях.
-2. Значок AI: шукати `badgeViewModel` з `badgeText == "AI"` (і `BADGE_METADATA`)
-   у `prefixedBadges`; показувати чип біля назви.
-3. Повний підпис: відкривати панель опису (`video-description-ep-identifier`)
-   і читати `howThisWasMadeSectionViewModel`; перевіряти посилання на
-   `answer/15447836`, бо текст локалізований.
-4. Текст бейджів не перекладати й не хардкодити — брати з сервера.
-5. Для відтворення: SABR або резервний клієнт із прямими URL.
+1. Parse `next` by Elements models, not by old renderers.
+   Keep classic renderers as a fallback path.
+2. AI badge: look for `badgeViewModel` with `badgeText == "AI"` (and `BADGE_METADATA`)
+   in `prefixedBadges`; show the chip near the title.
+3. Full label: open the description panel (`video-description-ep-identifier`)
+   and read `howThisWasMadeSectionViewModel`; check the link to
+   `answer/15447836`, because the text is localized.
+4. Do not translate or hardcode badge text — take it from the server.
+5. For playback: SABR or a fallback client with direct URLs.
 
-## 11. Як повторити
+## 11. How to repeat
 
-Команди запускати з теки `fork/youtubeapiandroid`.
+Run commands from the `fork/youtubeapiandroid` folder.
 
 ```bash
-# рядки dex
-python tools/dump_dex_strings.py <тека з classes*.dex> dex_strings.txt
+# dex strings
+python tools/dump_dex_strings.py <folder with classes*.dex> dex_strings.txt
 
-# живі запити
+# live requests
 python tools/probe_api.py player dQw4w9WgXcQ
 python tools/probe_api.py next ubI47E4roVs
 python tools/probe_api.py next ubI47E4roVs --web
 
-# ресурси
+# resources
 aapt2 dump strings original/youtube-21-49-128.apk > res_strings.txt
 ```
 
-`probe_api.py` друкує ключі відповіді, формати, бейджі, значок AI і підпис
-«Made with AI».
+`probe_api.py` prints response keys, formats, badges, the AI badge, and the
+"Made with AI" label.
 
-## 12. Оновлення API-ядра (15.12.2026)
+## 12. API core update (2026-12-15)
 
-Живі перевірки через `curl` (`python tools/verify_core_api.py`): 15/15 PASS.
-Що знайдено і виправлено в `api-android/`:
+Live checks via `curl` (`python tools/verify_core_api.py`): 15/15 PASS.
+Found and fixed in `api-android/`:
 
-| Знахідка | Наслідок для коду |
+| Finding | Consequence for code |
 |---|---|
-| `X-Goog-Api-Format-Version: 2` приймається з JSON-тілом | заголовок тепер надсилається (раніше був лише константою) |
-| `responseContext.visitorData` приходить у відповідях | клієнт читає, зберігає в `VisitorStore`, надсилає назад |
-| обидва хости `www.youtube.com` і `youtubei.googleapis.com` дають HTTP 200 | другий хост — запасний при помилці мережі |
-| HTTP 400/помилки містять `error.message` | `InnerTubeException` читає тіло і показує текст сервера |
-| `next` ANDROID 21.49.128: adaptive без `url`, тільки SABR | `getPlayer` бере форматы з `IOS` або `ANDROID_VR` |
-| `IOS` 20.47.4: 27/27 adaptive з прямими URL | резервний клієнт `ClientType.IOS` |
-| `ANDROID_VR` 1.62.27: 26/26 adaptive з прямими URL | другий резервний клієнт |
-| `WEB` `next` з field mask віддає `howThisWasMadeSectionViewModel` (2.7 КБ) | `getAiDisclosure` для «Made with AI» |
-| `get_transcript` для ANDROID: HTTP 400 `Precondition check failed.` | транскрипт через `captionTracks[].baseUrl` (XML `<p t= d=>`) |
-| `next` з mask для `ubI47E4roVs`: `badgeViewModel` «AI» | `WatchInfo.aiBadge` |
-| канал у панелі: `channelBarHeaderViewModel.attributedTitle` або `.title` | читаються обидва поля + `channelId` |
-| коментарі: `engagementPanels` → `sectionListRenderer.continuations` → `next` continuation | перша сторінка 22, друга 22; `commentEntityPayload` у `frameworkUpdates` |
-| `navigation/resolve_url` → `endpoint.watchEndpoint.videoId` | `ResolvedUrl` |
-| пошук ANDROID 21.49.128: `compactVideoRenderer` (14 рядків на «cats») | `SearchItem` |
+| `X-Goog-Api-Format-Version: 2` is accepted with a JSON body | the header is now sent (it was only a constant before) |
+| `responseContext.visitorData` arrives in responses | the client reads it, stores it in `VisitorStore`, sends it back |
+| both hosts `www.youtube.com` and `youtubei.googleapis.com` return HTTP 200 | the second host is a fallback on network error |
+| HTTP 400/errors contain `error.message` | `InnerTubeException` reads the body and shows the server text |
+| ANDROID 21.49.128 `next`: adaptive without `url`, only SABR | `getPlayer` takes formats from `IOS` or `ANDROID_VR` |
+| `IOS` 20.47.4: 27/27 adaptive with direct URLs | fallback client `ClientType.IOS` |
+| `ANDROID_VR` 1.62.27: 26/26 adaptive with direct URLs | second fallback client |
+| `WEB` `next` with field mask returns `howThisWasMadeSectionViewModel` (2.7 KB) | `getAiDisclosure` for "Made with AI" |
+| `get_transcript` for ANDROID: HTTP 400 `Precondition check failed.` | transcript via `captionTracks[].baseUrl` (XML `<p t= d=>`) |
+| `next` with mask for `ubI47E4roVs`: `badgeViewModel` "AI" | `WatchInfo.aiBadge` |
+| channel in the panel: `channelBarHeaderViewModel.attributedTitle` or `.title` | both fields are read + `channelId` |
+| comments: `engagementPanels` -> `sectionListRenderer.continuations` -> `next` continuation | first page 22, second page 22; `commentEntityPayload` in `frameworkUpdates` |
+| `navigation/resolve_url` -> `endpoint.watchEndpoint.videoId` | `ResolvedUrl` |
+| search ANDROID 21.49.128: `compactVideoRenderer` (14 rows for "cats") | `SearchItem` |
 
-Команда перевірки: `python tools/verify_core_api.py` (у теці `fork/youtubeapiandroid`).
+Check command: `python tools/verify_core_api.py` (in the `fork/youtubeapiandroid` folder).
 
-## 13. Веб-версія YouTube і значок «AI» (15.12.2026)
+## 13. Web version of YouTube and the "AI" badge (2026-12-15)
 
-Перевірено на відео `idiOwHh3pwM` (є значок AI у веб-версії) і `dQw4w9WgXcQ`
-(без значка) через `python tools/probe_web.py idiOwHh3pwM` і
+Checked on video `idiOwHh3pwM` (has an AI badge in the web version) and `dQw4w9WgXcQ`
+(no badge) via `python tools/probe_web.py idiOwHh3pwM` and
 `python tools/probe_web_masks.py`.
 
-### 13.1. Веб-сторінка watch
+### 13.1. Web watch page
 
-`https://www.youtube.com/watch?v=idiOwHh3pwM` (HTML ~1.5 МБ, `ytInitialData`):
+`https://www.youtube.com/watch?v=idiOwHh3pwM` (HTML ~1.5 MB, `ytInitialData`):
 
-- значок `AI` у `videoPrimaryInfoRenderer.badges[]`:
-  `metadataBadgeRenderer` з `label: "AI"`, `icon.iconType: "INFO"`,
+- badge `AI` in `videoPrimaryInfoRenderer.badges[]`:
+  `metadataBadgeRenderer` with `label: "AI"`, `icon.iconType: "INFO"`,
   `style: "BADGE_STYLE_TYPE_SIMPLE"`,
   `accessibilityData.label: "AI: Content was made with AI"`;
-- блок `howThisWasMadeSectionViewModel`: `sectionTitle: "How this was made"`,
+- block `howThisWasMadeSectionViewModel`: `sectionTitle: "How this was made"`,
   `bodyHeader: "Made with AI"`,
   `bodyText: "Sounds or visuals were altered or fully generated. Learn more"`,
-  посилання `https://support.google.com/youtube/answer/15447836?hl=en`.
+  link `https://support.google.com/youtube/answer/15447836?hl=en`.
 
 ### 13.2. InnerTube WEB `next`
 
-| Запит | Розмір | Значок AI | Блок Made with AI |
+| Request | Size | AI badge | Made with AI block |
 |---|---:|---|---|
-| `WEB next` без маски | ~541 КБ | так (`metadataBadgeRenderer`) | так |
-| Маска `videoPrimaryInfoRenderer.badges` | ~0.5 КБ | так | ні |
-| Маска `videoPrimaryInfoRenderer` | ~17 КБ | так | ні |
-| Маска `videoPrimaryInfoRenderer` + `videoOwnerRenderer.title/browseId` + AI-блок | ~19 КБ | так | так |
-| Маска `slimVideoMetadataSectionRenderer` (ANDROID-шлях) | 16 байт (`{}`) | ні | ні |
+| `WEB next` without mask | ~541 KB | yes (`metadataBadgeRenderer`) | yes |
+| Mask `videoPrimaryInfoRenderer.badges` | ~0.5 KB | yes | no |
+| Mask `videoPrimaryInfoRenderer` | ~17 KB | yes | no |
+| Mask `videoPrimaryInfoRenderer` + `videoOwnerRenderer.title/browseId` + AI block | ~19 KB | yes | yes |
+| Mask `slimVideoMetadataSectionRenderer` (ANDROID path) | 16 bytes (`{}`) | no | no |
 
-Важливо: шлях ANDROID Elements (`slimVideoMetadataSectionRenderer`) не працює
-для WEB — повертається порожній об'єкт. Для WEB треба класичні renderers.
+Important: the ANDROID Elements path (`slimVideoMetadataSectionRenderer`) does not work
+for WEB — an empty object is returned. For WEB the classic renderers are required.
 
-`videoPrimaryInfoRenderer` не завжди лежить у `contents[0]`: у `dQw4w9WgXcQ`
-перед ним є порожній слот (`contents[1]`), тому `WatchInfo` шукає renderer
-рекурсивно, а не за фіксованим індексом.
+`videoPrimaryInfoRenderer` is not always in `contents[0]`: in `dQw4w9WgXcQ`
+there is an empty slot before it (`contents[1]`), so `WatchInfo` searches for the renderer
+recursively, not by a fixed index.
 
-### 13.3. ANDROID `next` для `idiOwHh3pwM`
+### 13.3. ANDROID `next` for `idiOwHh3pwM`
 
-- ANDROID `next` з маскою `slimVideoMetadataSectionRenderer` (~61–167 КБ)
-  повертає `prefixedBadges[].badgeViewModel` з `badgeText: "AI"`;
-- ANDROID `next` з маскою AI-панелі повертає порожній об'єкт: блок
-  «Made with AI» доступний тільки через WEB;
-- ANDROID_VR повертає коротку сторінку без значків AI.
+- ANDROID `next` with mask `slimVideoMetadataSectionRenderer` (~61-167 KB)
+  returns `prefixedBadges[].badgeViewModel` with `badgeText: "AI"`;
+- ANDROID `next` with the AI panel mask returns an empty object: the
+  "Made with AI" block is available only via WEB;
+- ANDROID_VR returns a short page without AI badges.
 
-### 13.4. Що додано в API
+### 13.4. What was added to the API
 
-- `WebInfo` — результат одного WEB-запиту: `WatchInfo` + `AiDisclosure`;
-- `SmartTubeCore.getWebInfo(videoId)` і `getWatchWeb(videoId)`;
-  результат кешується разом з `getAiDisclosure(videoId)`;
-- `WatchInfo` читає і Elements (`badgeViewModel`), і веб-`metadataBadgeRenderer`,
-  включно з `accessibilityData.label`;
-- `Badge.isAiBadge()` додатково впізнає підпис `made with AI` в accessibility;
-- `probe_web.py`, `probe_web_masks.py` — інструменти дослідження веб-версії;
-- `verify_core_api.py` — 18/18 PASS, додано перевірки веб-сторінки, веб-значка
-  AI та блоку «Made with AI» для `idiOwHh3pwM`.
+- `WebInfo` — result of one WEB request: `WatchInfo` + `AiDisclosure`;
+- `SmartTubeCore.getWebInfo(videoId)` and `getWatchWeb(videoId)`;
+  the result is cached together with `getAiDisclosure(videoId)`;
+- `WatchInfo` reads both Elements (`badgeViewModel`) and web `metadataBadgeRenderer`,
+  including `accessibilityData.label`;
+- `Badge.isAiBadge()` additionally recognizes the `made with AI` label in accessibility;
+- `probe_web.py`, `probe_web_masks.py` — tools for studying the web version;
+- `verify_core_api.py` — 18/18 PASS, added checks for the web page, the web AI badge,
+  and the "Made with AI" block for `idiOwHh3pwM`.
 
-### 13.5. Застосунок
+### 13.5. App
 
-`ApiCoreManager.loadVideoExtras` тепер бере `getWebInfo(videoId)`: один WEB-запит
-дає підпис «Made with AI» і веб-значок AI. Якщо блоку немає, а значок AI є,
-показується локалізований підпис «Made with AI». Усі 49 локалей `common`
-мають повний набір рядків (перекладено 26 нових рядків API).
+`ApiCoreManager.loadVideoExtras` now takes `getWebInfo(videoId)`: one WEB request
+provides the "Made with AI" label and the web AI badge. If the block is missing but the
+AI badge is present, a localized "Made with AI" label is shown. All 49 locales in `common`
+have the full set of strings (26 new API strings translated).
