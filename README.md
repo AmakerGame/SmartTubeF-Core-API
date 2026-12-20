@@ -1,91 +1,91 @@
-# SmartTubeF — новий API-шар (SmartTubeF Core API)
+# SmartTubeF — new API layer (SmartTubeF Core API)
 
-Сучасний і стабільний клієнт YouTube для Android TV. Це ядро форку:
-власний API-шар, далі плеєр і UI.
+A modern and stable YouTube client for Android TV. This is the fork's core:
+its own API layer, then player and UI.
 
-## Структура форку
+## Fork structure
 
-- `fork/SmartTubeF/` — застосунок, назва `SmartTubeF`, пакет `com.eds.smarttubef`;
+- `fork/SmartTubeF/` — the app, name `SmartTubeF`, package `com.eds.smarttubef`;
   flavors: `com.eds.smarttubef.beta`, `com.eds.smarttubef.stable`, `com.eds.smarttubef.fdroid`;
-- `fork/MediaServiceCoreF/` — медіасервіс і модулі `youtubeapi`, `mediaserviceinterfaces`;
-- `fork/SharedModulesF/` — спільні модулі (`sharedutils` тощо);
-- `fork/youtubeapiandroid/` — новий API-шар і дослідження API;
-- `original/` — вихідні копії, не змінюються.
+- `fork/MediaServiceCoreF/` — media service and modules `youtubeapi`, `mediaserviceinterfaces`;
+- `fork/SharedModulesF/` — shared modules (`sharedutils`, etc.);
+- `fork/youtubeapiandroid/` — new API layer and API research;
+- `original/` — original copies, not modified.
 
-Java-пакет застосунку: `com.eds.smarttubef`, спільний: `com.eds.smarttubef.common`.
-Пакет API-модуля: `com.eds.smarttubef.api.android`.
+App Java package: `com.eds.smarttubef`, common: `com.eds.smarttubef.common`.
+API module package: `com.eds.smarttubef.api.android`.
 
-## Стан
+## Status
 
-Досліджено офіційний застосунок YouTube 21.49.128 (`original/youtube-21-49-128.apk`).
+The official YouTube 21.49.128 app (`original/youtube-21-49-128.apk`) was studied.
 
-- [docs/API-FULL.md](docs/API-FULL.md) — повний API: методи, відповіді,
-  Elements, значок «AI» / «Made with AI», SABR, PoToken, нові знахідки curl.
-- [docs/API-YOUTUBE-ANDROID.md](docs/API-YOUTUBE-ANDROID.md) — перший звіт
-  про транспорт і клієнт ANDROID.
+- [docs/API-FULL.md](docs/API-FULL.md) — full API: methods, responses,
+  Elements, the "AI" / "Made with AI" badge, SABR, PoToken, new curl findings.
+- [docs/API-YOUTUBE-ANDROID.md](docs/API-YOUTUBE-ANDROID.md) — first report
+  on transport and the ANDROID client.
 
-## API-ядро `api-android/`
+## API core `api-android/`
 
-Головний клас — `SmartTubeCore`. Пакет `com.eds.smarttubef.api.android`.
-Залежностей немає: тільки Java, `org.json` і `HttpURLConnection`.
+Main class — `SmartTubeCore`. Package `com.eds.smarttubef.api.android`.
+No dependencies: only Java, `org.json`, and `HttpURLConnection`.
 
-Методи `SmartTubeCore`:
+`SmartTubeCore` methods:
 
-| Метод | Що повертає |
+| Method | Returns |
 |---|---|
-| `getPlayer(videoId)` | `PlayerInfo`: назва, опис, субтитри, форматы, SABR-URL; адаптивні формати з прямими URL через резервний клієнт `IOS` |
-| `getPlayer(videoId, ClientType)` | те саме від вибраного клієнта (`ANDROID`, `IOS`, `ANDROID_VR`, `WEB`) |
-| `getWatch(videoId)` | `WatchInfo`: назва, канал, `channelId`, перегляди, бейджі, прапорець `aiBadge` |
-| `getAiDisclosure(videoId)` | `AiDisclosure`: блок `howThisWasMadeSectionViewModel`, «Made with AI», посилання `answer/15447836` |
-| `getTranscript(videoId[, lang])` | `List<TranscriptSegment>`: рядки субтитрів із `startMs`, `durationMs` |
-| `search(query)` | `List<SearchItem>`: `videoId`, назва, канал, тривалість, перегляди, мініатюра |
-| `getComments(videoId)` | `CommentsPage`: перша сторінка коментарів і токен `continuation` |
-| `getCommentsPage(continuation)` | `CommentsPage`: наступна сторінка коментарів |
-| `resolveUrl(url)` | `ResolvedUrl`: `videoId`, `playlistId`, `browseId`, запит, URL |
-| `browse(browseId)`, `guide()`, `updatedMetadata(videoId)` | сирі відповіді API |
-| `clearCache()` | очищає кеш (LRU, 5 хв) |
+| `getPlayer(videoId)` | `PlayerInfo`: title, description, subtitles, formats, SABR URL; adaptive formats with direct URLs via the fallback `IOS` client |
+| `getPlayer(videoId, ClientType)` | same, from the selected client (`ANDROID`, `IOS`, `ANDROID_VR`, `WEB`) |
+| `getWatch(videoId)` | `WatchInfo`: title, channel, `channelId`, views, badges, `aiBadge` flag |
+| `getAiDisclosure(videoId)` | `AiDisclosure`: `howThisWasMadeSectionViewModel` block, "Made with AI", link `answer/15447836` |
+| `getTranscript(videoId[, lang])` | `List<TranscriptSegment>`: subtitle lines with `startMs`, `durationMs` |
+| `search(query)` | `List<SearchItem>`: `videoId`, title, channel, duration, views, thumbnail |
+| `getComments(videoId)` | `CommentsPage`: first page of comments and `continuation` token |
+| `getCommentsPage(continuation)` | `CommentsPage`: next page of comments |
+| `resolveUrl(url)` | `ResolvedUrl`: `videoId`, `playlistId`, `browseId`, query, URL |
+| `browse(browseId)`, `guide()`, `updatedMetadata(videoId)` | raw API responses |
+| `clearCache()` | clears the cache (LRU, 5 min) |
 
-Клієнти (`ClientType`):
+Clients (`ClientType`):
 
-- `ANDROID` — офіційний застосунок 21.49.128 (`com.google.android.youtube`);
-  adaptive-формати тільки через SABR;
-- `IOS` (20.47.4) і `ANDROID_VR` (1.62.27) — резервні, віддають прямі URL для
-  всіх adaptive-форматів (перевірено живими запитами);
-- `WEB` (2.20261201.01.00) — панель опису з «Made with AI» через
-  `X-Goog-FieldMask` (відповідь ~0.7 КБ).
+- `ANDROID` — official app 21.49.128 (`com.google.android.youtube`);
+  adaptive formats only via SABR;
+- `IOS` (20.47.4) and `ANDROID_VR` (1.62.27) — fallbacks that return direct URLs for
+  all adaptive formats (verified with live requests);
+- `WEB` (2.20261201.01.00) — description panel with "Made with AI" via
+  `X-YouTube-Client-Name: 1` and `X-Goog-FieldMask` (response ~0.7 KB).
 
-## Виправлені баги
+## Bugs fixed
 
-- Заголовок `X-Goog-Api-Format-Version: 2` був оголошений, але не надсилався.
-  Тепер надсилається і приймається сервером.
-- `visitorData` не зберігався. Тепер читається з `responseContext.visitorData`,
-  зберігається в `VisitorStore` і надсилається в `X-Goog-Visitor-Id` і
+- The `X-Goog-Api-Format-Version: 2` header was declared but not sent.
+  It is now sent and accepted by the server.
+- `visitorData` was not persisted. It is now read from `responseContext.visitorData`,
+  stored in `VisitorStore`, and sent in `X-Goog-Visitor-Id` and
   `context.client.visitorData`.
-- Текст HTTP-помилки губився. Тепер читається тіло помилки; `InnerTubeException`
-  містить код і повідомлення сервера (напр. `Precondition check failed.`).
-- Не було повторів і запасного хоста. Тепер 3 спроби з паузою і хост
-  `youtubei.googleapis.com` як другий.
-- `next` повертав ~1.7 МБ. З `X-Goog-FieldMask` сторінка перегляду важить
-  ~20–170 КБ (залежить від відео), а запит токена коментарів — ~0.4 КБ.
-- `get_transcript` для ANDROID повертає HTTP 400 `Precondition check failed.`.
-  Тому транскрипт береться з `captions.playerCaptionsTracklistRenderer.captionTracks[].baseUrl`.
-- Канал у `next` приходив не завжди: у двох макетах поля різні
-  (`attributedTitle` і `title`). Тепер читаються обидва, плюс `channelId`.
-- Додано таймаути, ліміт спроб, паузу між спробами, `utcOffsetMinutes`,
-  кеш LRU і збереження `visitorData` між запусками через `VisitorStore`.
+- HTTP error text was lost. The error body is now read; `InnerTubeException`
+  contains the server code and message (e.g. `Precondition check failed.`).
+- No retries or fallback host. Now 3 attempts with a pause and
+  `youtubei.googleapis.com` as the second host.
+- `next` returned ~1.7 MB. With `X-Goog-FieldMask` the watch page weighs
+  ~20-170 KB (depends on the video), and the comments token request ~0.4 KB.
+- `get_transcript` for ANDROID returns HTTP 400 `Precondition check failed.`.
+  So transcripts are taken from `captions.playerCaptionsTracklistRenderer.captionTracks[].baseUrl`.
+- The channel in `next` did not always arrive: two layouts use different fields
+  (`attributedTitle` and `title`). Both are now read, plus `channelId`.
+- Timeouts, attempt limit, pause between attempts, `utcOffsetMinutes`,
+  LRU cache, and `visitorData` persistence across runs via `VisitorStore` were added.
 
-## Використання (Java)
+## Usage (Java)
 
 ```java
 SmartTubeCore core = new SmartTubeCore(DeviceProfile.samsungS22Ultra(), "uk", "UA");
 
 PlayerInfo player = core.getPlayer("dQw4w9WgXcQ");
-VideoFormat video = player.bestVideo(1080);   // прямий URL, 1080p
-VideoFormat audio = player.bestAudio();       // прямий URL, аудіо
-VideoFormat progressive = player.bestProgressive(720); // 360p зі звуком
+VideoFormat video = player.bestVideo(1080);   // direct URL, 1080p
+VideoFormat audio = player.bestAudio();       // direct URL, audio
+VideoFormat progressive = player.bestProgressive(720); // 360p with sound
 
 WatchInfo watch = core.getWatch("ubI47E4roVs");
-boolean madeWithAi = watch.aiBadge;            // чип "AI" біля назви
+boolean madeWithAi = watch.aiBadge;            // "AI" chip near the title
 
 AiDisclosure ai = core.getAiDisclosure("ubI47E4roVs");
 if (ai.isMadeWithAi()) {
@@ -93,9 +93,9 @@ if (ai.isMadeWithAi()) {
     String link = ai.learnMoreUrl;             // .../answer/15447836
 }
 
-// Веб-версія: значок AI (metadataBadgeRenderer) і підпис «Made with AI» за один запит
+// Web version: AI badge (metadataBadgeRenderer) and "Made with AI" label in one request
 WebInfo web = core.getWebInfo("idiOwHh3pwM");
-boolean webAiBadge = web.hasAiBadge();         // true для idiOwHh3pwM
+boolean webAiBadge = web.hasAiBadge();         // true for idiOwHh3pwM
 String webHeader = web.aiDisclosure.header;    // "Made with AI"
 WatchInfo webWatch = core.getWatchWeb("idiOwHh3pwM");
 
@@ -107,56 +107,56 @@ if (comments.hasMore()) {
 }
 ```
 
-Свій `VisitorStore` (наприклад, поверх `SharedPreferences`) можна передати в
-конструктор `SmartTubeCore(profile, language, country, store)`.
+A custom `VisitorStore` (for example on top of `SharedPreferences`) can be passed to
+the `SmartTubeCore(profile, language, country, store)` constructor.
 
-## Збірка
+## Build
 
-`api-android/build.gradle` — звичайна Android-бібліотека (Java 8, без залежностей).
-Щоб підключити до застосунку, додати в `settings.gradle`:
+`api-android/build.gradle` is a normal Android library (Java 8, no dependencies).
+To connect it to the app, add to `settings.gradle`:
 
 ```groovy
 include ':smarttubef-api'
 project(':smarttubef-api').projectDir = new File(rootDir, '../youtubeapiandroid/api-android')
 ```
 
-і в `build.gradle` застосунку: `implementation project(':smarttubef-api')`.
+and in the app `build.gradle`: `implementation project(':smarttubef-api')`.
 
-Швидка перевірка компіляції без Gradle:
+Quick compile check without Gradle:
 
 ```bash
 javac -source 8 -target 8 -cp <android.jar> -d /tmp/classes $(find api-android/src/main/java -name "*.java")
 ```
 
-## Перевірка API
+## API verification
 
 ```bash
-python tools/verify_core_api.py        # усі функції ядра через curl
+python tools/verify_core_api.py        # all core functions via curl
 python tools/verify_android_api.py dQw4w9WgXcQ
 python tools/probe_api.py next ubI47E4roVs --web
 ```
 
-`verify_core_api.py` робить живі запити через `curl` і друкує PASS/FAIL для
-кожного пункту: ANDROID player, SABR, visitorData, другий хост, field mask,
-значок AI, резервні клієнти IOS/ANDROID_VR, панель «Made with AI», субтитри,
-пошук, коментарі (2 сторінки), `resolve_url`, `updated_metadata`, текст помилки.
+`verify_core_api.py` makes live requests via `curl` and prints PASS/FAIL for
+each item: ANDROID player, SABR, visitorData, second host, field mask,
+AI badge, fallback clients IOS/ANDROID_VR, "Made with AI" panel, subtitles,
+search, comments (2 pages), `resolve_url`, `updated_metadata`, error text.
 
-## Інтеграція в застосунок SmartTubeF
+## Integration into the SmartTubeF app
 
-Модуль `:smarttubef-api` підключено в `fork/SmartTubeF/settings.gradle`, залежність
-додано в `common/build.gradle`. Мост між застосунком і ядром —
-`com.eds.smarttubef.common.misc.ApiCoreManager`:
+The `:smarttubef-api` module is connected in `fork/SmartTubeF/settings.gradle`; the
+dependency is added in `common/build.gradle`. The bridge between the app and the
+core is `com.eds.smarttubef.common.misc.ApiCoreManager`:
 
-- будує `SmartTubeCore` з даних пристрою, мови застосунку та налаштувань `ApiData`;
-- зберігає `visitorData` у `SharedPreferences` (`smarttubef_api`);
-- застосовує таймаут, кількість спроб, запасний хост (`setHostFallbackEnabled`),
-  кеш і резервні клієнти для прямих URL;
-- у фоновому потоці завантажує опис відео та підпис «Made with AI» для вікна
-  інформації про відео.
+- builds `SmartTubeCore` from device data, app language, and `ApiData` settings;
+- stores `visitorData` in `SharedPreferences` (`smarttubef_api`);
+- applies timeout, attempt count, fallback host (`setHostFallbackEnabled`),
+  cache, and fallback clients for direct URLs;
+- in a background thread loads the video description and the "Made with AI" label
+  for the video info dialog.
 
-Нові налаштування: **Налаштування → API SmartTubeF** (`ApiSettingsPresenter`,
-`ApiData`): увімкнення ядра, прямі URL, позначка ШІ, запасний хост, таймаут,
-спроби, кеш і перевірка з’єднання.
+New settings: **Settings -> SmartTubeF API** (`ApiSettingsPresenter`,
+`ApiData`): enable core, direct URLs, AI label, fallback host, timeout,
+attempts, cache, and connection test.
 
-Виправлення в ядрі: `PlayerInfo.parse(..., fallbackVideoId)` тепер заповнює
-`videoId` з відомого id, якщо відповідь YouTube його не містить.
+Core fix: `PlayerInfo.parse(..., fallbackVideoId)` now fills `videoId` from the
+known id when the YouTube response does not contain it.
