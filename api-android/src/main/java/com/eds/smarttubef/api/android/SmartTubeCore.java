@@ -135,7 +135,7 @@ public class SmartTubeCore {
                                 candidate.sabrUrl, info.hasAttestation, candidate.sourceClient);
                         break;
                     }
-                } catch (IOException ignored) {
+                } catch (IOException | JSONException ignored) {
                     // Try the next fallback client. Keep the ANDROID answer if all fail.
                 }
             }

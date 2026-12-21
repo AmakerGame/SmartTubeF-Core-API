@@ -332,11 +332,11 @@ public class InnerTubeClient {
                 }
 
                 InputStream in = connection.getInputStream();
-                if (isGzip(connection.getContentEncoding())) {
-                    in = new GZIPInputStream(in);
-                }
                 String text;
                 try {
+                    if (isGzip(connection.getContentEncoding())) {
+                        in = new GZIPInputStream(in);
+                    }
                     text = readText(in);
                 } finally {
                     in.close();
@@ -381,10 +381,10 @@ public class InnerTubeClient {
                             code == 429 || code >= 500);
                 }
                 InputStream in = connection.getInputStream();
-                if (isGzip(connection.getContentEncoding())) {
-                    in = new GZIPInputStream(in);
-                }
                 try {
+                    if (isGzip(connection.getContentEncoding())) {
+                        in = new GZIPInputStream(in);
+                    }
                     return readText(in);
                 } finally {
                     in.close();
